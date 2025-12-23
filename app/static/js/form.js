@@ -36,6 +36,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch(err => alert('Error generating portfolio: ' + err));
   });
 
+  // Save profile button (stores to DB if logged in)
+  document.getElementById('save-profile').addEventListener('click', () => {
+    const data = gatherForm();
+    fetch('/save_profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(r => r.json()).then(js => alert('Profile saved'))
+      .catch(err => alert('Error saving profile: ' + err));
+  });
+
+  // AI generate summary
+  document.getElementById('gen-summary').addEventListener('click', () => {
+    const data = gatherForm();
+    fetch('/ai/summary', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) })
+      .then(r => r.json()).then(js => {
+        const about = document.getElementById('about');
+        if (about) about.value = js.summary;
+        else alert(js.summary);
+      }).catch(err => alert('AI error: ' + err));
+  });
+
   function gatherForm(){
     const d = {};
     fields.forEach(id => { const el = document.getElementById(id); d[id] = el ? el.value : ''; });

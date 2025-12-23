@@ -58,10 +58,36 @@ git push -u origin main
 ## Tests and CI
 - Basic unit tests are included in `tests/` and a GitHub Actions workflow (`.github/workflows/ci.yml`) runs `pytest` on push.
 
+## Database & Authentication (setup)
+- This project uses **Flask-SQLAlchemy** and **Flask-Migrate** for DB and migrations. To set up locally:
+
+```bash
+# from project root
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+export FLASK_APP=run.py
+# initialize migrations (only first time)
+flask db init
+flask db migrate -m "Initial"
+flask db upgrade
+```
+
+- After creating a user via `/auth/register`, visit `/dashboard` to see saved profiles.
+
+## Optional AI integration
+- To enable optional AI features (resume summary, skill suggestions), set an OpenAI API key as an environment variable:
+
+```bash
+export OPENAI_API_KEY="sk-..."
+```
+
+- The app will use the OpenAI API when the key is present, otherwise it uses simple fallbacks.
+
 ## Next steps (ideas)
-- Add user auth and dashboard (save multiple resumes)
 - Add more resume templates and theme options
-- Add AI-powered resume summaries
+- Expand auth with email verification and password reset
+- Improve AI prompts and add rate-limiting and error handling
 
 ---
 Made for students & professionals — export resumes and portfolios in minutes.

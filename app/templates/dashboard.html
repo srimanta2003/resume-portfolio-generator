@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Dashboard</h2>
+<p>Saved Profiles</p>
+<div class="panel">
+  {% if profiles %}
+    <ul>
+    {% for p in profiles %}
+      <li>
+        <strong>{{ p.name or p.email }}</strong> — {{ p.created_at.strftime('%Y-%m-%d') }}
+        <div><small>{{ p.data[:120] }}{% if p.data|length > 120 %}...{% endif %}</small></div>
+      </li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p>No saved profiles yet. Fill the form and click "Save Profile" to store a copy here.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -3,3 +3,8 @@ WeasyPrint>=58.0
 python-dotenv
 Jinja2
 pytest
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Login
+openai
+passlib
