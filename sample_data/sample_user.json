@@ -1,0 +1,12 @@
+{
+  "name": "Jane Student",
+  "email": "jane.student@example.com",
+  "phone": "+1 234 567 890",
+  "location": "City, Country",
+  "college": "University of Examples",
+  "degree": "BSc Computer Science",
+  "year": "2024",
+  "skills": "Python, JavaScript, SQL",
+  "project_title": "Portfolio Generator",
+  "project_desc": "A web app that generates resumes and portfolio sites from a single form."
+}

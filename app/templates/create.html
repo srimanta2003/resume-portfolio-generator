@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Your Resume & Portfolio</h2>
+<div class="layout">
+  <form id="profile-form" class="panel">
+    <h3>Personal Details</h3>
+    <label>Full Name <input name="name" id="name" type="text" placeholder="Jane Doe" /></label>
+    <label>Email <input name="email" id="email" type="email" placeholder="jane@example.com" /></label>
+    <label>Phone <input name="phone" id="phone" type="text" placeholder="+1 234 567 890" /></label>
+    <label>Location <input name="location" id="location" type="text" placeholder="City, Country" /></label>
+    <label>LinkedIn <input name="linkedin" id="linkedin" type="url" placeholder="https://linkedin.com/in/" /></label>
+
+    <h3>Education</h3>
+    <label>Institution <input name="college" id="college" type="text" /></label>
+    <label>Degree <input name="degree" id="degree" type="text" /></label>
+    <label>Year <input name="year" id="year" type="text" /></label>
+
+    <h3>Skills</h3>
+    <label>Skills (comma separated) <input name="skills" id="skills" type="text" placeholder="Python, JavaScript, SQL" /></label>
+
+    <h3>Projects</h3>
+    <label>Project Title <input name="project_title" id="project_title" type="text" /></label>
+    <label>Project Description <textarea name="project_desc" id="project_desc"></textarea></label>
+
+    <p class="form-actions">
+      <button type="button" id="download-resume" class="btn">Download Resume (PDF)</button>
+      <button type="button" id="download-portfolio" class="btn btn-outline">Download Portfolio (ZIP)</button>
+    </p>
+  </form>
+
+  <aside class="preview panel">
+    <h3>Live Preview</h3>
+    <div id="preview-area">
+      <!-- Preview content will be inserted by JS -->
+      <div class="resume-preview" id="resume-preview">
+        <h2 id="p-name">Your Name</h2>
+        <div id="p-contact">Email • Phone • Location</div>
+        <section>
+          <h4>Education</h4>
+          <div id="p-education">College — Degree (Year)</div>
+        </section>
+        <section>
+          <h4>Skills</h4>
+          <div id="p-skills">Python, JavaScript</div>
+        </section>
+        <section>
+          <h4>Project</h4>
+          <div id="p-project">Project Title — short description</div>
+        </section>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+// Buttons handled by static/js/form.js
+</script>
+
+{% endblock %}

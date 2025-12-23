@@ -1,0 +1,57 @@
+# Resume & Portfolio Builder (MVP)
+
+A lightweight Flask app that lets users enter profile data once and export:
+- Resume as PDF
+- Portfolio as a ZIP (static site)
+
+This MVP includes a simple form, live preview, a classic resume template, and a portfolio template.
+
+## Quick start
+
+1. Create a virtualenv and install dependencies:
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+2. (Optional) Install WeasyPrint dependencies for PDF rendering. On Ubuntu:
+
+```bash
+sudo apt-get install libpango-1.0-0 libgdk-pixbuf2.0-0 libffi-dev libcairo2
+pip install WeasyPrint
+```
+
+3. Run the server:
+
+```bash
+python run.py
+```
+
+4. Open http://127.0.0.1:5000 in your browser.
+
+## Notes
+- The project is intentionally simple and easy to explain for college submissions.
+- PDF generation uses WeasyPrint when available; if not installed, an HTML fallback will be returned inside a placeholder PDF.
+
+## How to put it on GitHub
+1. Create a new repo on GitHub ("Resume-Portfolio-Generator").
+2. Initialize git locally and push:
+
+```bash
+git init
+git add .
+git commit -m "Initial scaffold"
+git branch -M main
+git remote add origin <your-repo-url>
+git push -u origin main
+```
+
+## Next steps (ideas)
+- Add user auth and dashboard (save multiple resumes)
+- Add more resume templates and theme options
+- Add AI-powered resume summaries
+
+---
+Made for students & professionals — export resumes and portfolios in minutes.

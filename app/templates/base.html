@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title if title else 'Resume & Portfolio Builder' }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1><a href="/">Resume & Portfolio Builder</a></h1>
+      <nav><a href="/create">Create</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container">
+    <p>Made for students & professionals — export resumes and portfolios in minutes.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/form.js') }}"></script>
+</body>
+</html>
