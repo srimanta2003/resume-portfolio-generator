@@ -8,6 +8,7 @@ body{font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:var(--bg)
 .layout{display:flex;gap:16px}
 .panel{background:var(--panel);padding:16px;border-radius:6px;flex:1}
 .preview{width:45%;min-width:320px}
+.template-selector label{margin-right:12px;font-weight:500}
 .form-actions{margin-top:12px}
 .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
 .btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}

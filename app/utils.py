@@ -35,30 +35,33 @@ def render_resume_pdf(html_content: str) -> str:
 
 def generate_portfolio_zip(data: dict) -> str:
     """Create a small static site with one page from the given data and zip it."""
+    from flask import render_template, current_app
+
     tmpdir = tempfile.mkdtemp()
     site_dir = os.path.join(tmpdir, 'site')
     os.makedirs(site_dir, exist_ok=True)
 
-    # Basic index.html rendered from a simple template
-    template_path = os.path.join(os.path.dirname(__file__), 'templates', '..', 'templates', 'portfolio_template.html')
-    # The above path is relative; for safety, use Jinja via simple Template
-    from pathlib import Path
-    tpl = Path(__file__).parent / 'templates' / '..' / 'templates' / 'portfolio_template.html'
-    if tpl.exists():
-        tpl_text = tpl.read_text(encoding='utf-8')
-    else:
-        tpl_text = "<html><body><h1>{{ data.get('name', 'My Portfolio') }}</h1></body></html>"
+    # Use Flask's render_template to render the portfolio template for consistent output
+    try:
+        html = render_template('portfolio_template.html', data=data)
+    except Exception:
+        # Fallback to a minimal template if render fails
+        html = f"<html><body><h1>{data.get('name','My Portfolio')}</h1></body></html>"
 
-    html = Template(tpl_text).render(data=data)
     index_path = os.path.join(site_dir, 'index.html')
     with open(index_path, 'w', encoding='utf-8') as f:
         f.write(html)
 
-    # copy CSS and JS (minimal inline for now)
+    # copy CSS from the app static folder so the exported site looks similar
     css_dir = os.path.join(site_dir, 'assets')
     os.makedirs(css_dir, exist_ok=True)
-    with open(os.path.join(css_dir, 'style.css'), 'w') as f:
-        f.write('body { font-family: Arial, sans-serif; padding:20px; max-width:900px; margin:auto;}')
+    try:
+        src_css = os.path.join(os.path.dirname(__file__), '..', 'static', 'css', 'style.css')
+        with open(src_css, 'r', encoding='utf-8') as sf, open(os.path.join(css_dir, 'style.css'), 'w', encoding='utf-8') as tf:
+            tf.write(sf.read())
+    except Exception:
+        with open(os.path.join(css_dir, 'style.css'), 'w', encoding='utf-8') as f:
+            f.write('body{font-family:Arial;padding:20px;}')
 
     # Create ZIP
     fd, zip_path = tempfile.mkstemp(suffix='.zip')

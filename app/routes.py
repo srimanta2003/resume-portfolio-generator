@@ -23,7 +23,11 @@ def create():
 def preview_resume():
     """Return rendered HTML for client-side preview."""
     data = request.get_json() or {}
-    html = render_template('resume_templates/classic.html', data=data)
+    tpl = data.get('template', 'classic')
+    allowed = {'classic','modern','minimal'}
+    if tpl not in allowed:
+        tpl = 'classic'
+    html = render_template(f'resume_templates/{tpl}.html', data=data)
     return jsonify({'html': html})
 
 
@@ -33,12 +37,17 @@ def generate_resume():
     # Accept JSON or form-encoded data
     data = request.get_json() or request.form.to_dict()
 
-    # Render HTML using a Jinja template
-    html = render_template('resume_templates/classic.html', data=data)
+    tpl = data.get('template', 'classic')
+    allowed = {'classic','modern','minimal'}
+    if tpl not in allowed:
+        tpl = 'classic'
+
+    # Render HTML using the selected Jinja template
+    html = render_template(f'resume_templates/{tpl}.html', data=data)
 
     # Convert HTML to PDF
     pdf_path = render_resume_pdf(html)
-    return send_file(pdf_path, as_attachment=True, download_name='resume.pdf')
+    return send_file(pdf_path, as_attachment=True, download_name=f'resume_{tpl}.pdf')
 
 
 @main_bp.route('/generate/portfolio', methods=['POST'])

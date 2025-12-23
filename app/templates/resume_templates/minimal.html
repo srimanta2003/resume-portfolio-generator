@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;color:#111;padding:18px;max-width:760px;margin:auto}
+    h1{margin:0;font-weight:700}
+    .muted{color:#666;margin-top:4px}
+    hr{border:none;border-top:1px solid #eee;margin:10px 0}
+    .two-col{display:flex;gap:12px}
+    .left{flex:2}
+    .right{flex:1}
+    .skill{display:block;margin-bottom:6px}
+  </style>
+</head>
+<body>
+  <h1>{{ data.get('name','Your Name') }}</h1>
+  <div class="muted">{{ data.get('email','') }} • {{ data.get('phone','') }} • {{ data.get('location','') }}</div>
+  <hr/>
+  <div class="two-col">
+    <div class="left">
+      <section>
+        <h3>Projects</h3>
+        <div>
+          <strong>{{ data.get('project_title','Project Title') }}</strong>
+          <p>{{ data.get('project_desc','Project description') }}</p>
+        </div>
+      </section>
+      <section>
+        <h3>Education</h3>
+        <div>{{ data.get('college','') }} — {{ data.get('degree','') }} ({{ data.get('year','') }})</div>
+      </section>
+    </div>
+    <aside class="right">
+      <h3>Skills</h3>
+      {% for s in (data.get('skills','').split(',') if data.get('skills') else []) %}
+        <span class="skill">• {{ s.strip() }}</span>
+      {% endfor %}
+    </aside>
+  </div>
+</body>
+</html>

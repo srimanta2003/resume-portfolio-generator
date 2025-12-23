@@ -34,6 +34,7 @@ python run.py
 ## Notes
 - The project is intentionally simple and easy to explain for college submissions.
 - PDF generation uses WeasyPrint when available; if not installed, an HTML fallback will be returned inside a placeholder PDF.
+- Use the **Resume Template** selector on the Create page to pick Classic, Modern, or Minimal; the live preview shows the selected template exactly as it will be exported.
 
 ## How to put it on GitHub
 1. Create a new repo on GitHub ("Resume-Portfolio-Generator").

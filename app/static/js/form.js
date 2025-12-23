@@ -6,6 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('input', updatePreview);
   });
 
+  // Listen for template changes
+  document.querySelectorAll('input[name="template"]').forEach(r => r.addEventListener('change', updatePreview));
+
   document.getElementById('download-resume').addEventListener('click', () => {
     const data = gatherForm();
 
@@ -36,15 +39,29 @@ document.addEventListener('DOMContentLoaded', () => {
   function gatherForm(){
     const d = {};
     fields.forEach(id => { const el = document.getElementById(id); d[id] = el ? el.value : ''; });
+    const tpl = document.querySelector('input[name="template"]:checked');
+    d['template'] = tpl ? tpl.value : 'classic';
     return d;
   }
 
   function updatePreview(){
-    document.getElementById('p-name').textContent = document.getElementById('name').value || 'Your Name';
-    document.getElementById('p-contact').textContent = [document.getElementById('email').value, document.getElementById('phone').value, document.getElementById('location').value].filter(Boolean).join(' • ');
-    document.getElementById('p-education').textContent = [document.getElementById('college').value, document.getElementById('degree').value, document.getElementById('year').value].filter(Boolean).join(' — ');
-    document.getElementById('p-skills').textContent = document.getElementById('skills').value || '—';
-    document.getElementById('p-project').textContent = (document.getElementById('project_title').value ? document.getElementById('project_title').value + ' — ' : '') + (document.getElementById('project_desc').value || 'short description');
+    // Server-rendered preview for accuracy
+    const data = gatherForm();
+    fetch('/preview/resume', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+    }).then(r => r.json()).then(js => {
+      document.getElementById('preview-area').innerHTML = js.html;
+    }).catch(err => {
+      // fallback minimal client update
+      document.getElementById('p-name').textContent = document.getElementById('name').value || 'Your Name';
+      document.getElementById('p-contact').textContent = [document.getElementById('email').value, document.getElementById('phone').value, document.getElementById('location').value].filter(Boolean).join(' • ');
+      document.getElementById('p-education').textContent = [document.getElementById('college').value, document.getElementById('degree').value, document.getElementById('year').value].filter(Boolean).join(' — ');
+      document.getElementById('p-skills').textContent = document.getElementById('skills').value || '—';
+      document.getElementById('p-project').textContent = (document.getElementById('project_title').value ? document.getElementById('project_title').value + ' — ' : '') + (document.getElementById('project_desc').value || 'short description');
+    });
   }
+
+  // initial preview
+  updatePreview();
 
 });
