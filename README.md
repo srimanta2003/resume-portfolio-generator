@@ -49,6 +49,15 @@ git remote add origin <your-repo-url>
 git push -u origin main
 ```
 
+## Project explanation & how to present (for viva)
+
+- Keep it simple: explain that the app accepts a single form with profile data and uses server-side templates to render both resume (PDF) and a static portfolio (ZIP).
+- Show the live preview, pick different templates (Classic, Modern, Minimal), and export a PDF/ZIP to demonstrate end-to-end flow.
+- Talk about the tech choices: Flask (lightweight, easy to explain), WeasyPrint for high-fidelity PDF generation, SQLite for simple data storage (future work), and Jinja templates for flexible templates.
+
+## Tests and CI
+- Basic unit tests are included in `tests/` and a GitHub Actions workflow (`.github/workflows/ci.yml`) runs `pytest` on push.
+
 ## Next steps (ideas)
 - Add user auth and dashboard (save multiple resumes)
 - Add more resume templates and theme options

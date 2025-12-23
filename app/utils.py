@@ -34,18 +34,28 @@ def render_resume_pdf(html_content: str) -> str:
 
 
 def generate_portfolio_zip(data: dict) -> str:
-    """Create a small static site with one page from the given data and zip it."""
-    from flask import render_template, current_app
+    """Create a small static site with one page from the given data and zip it.
+
+    This function tries to use Flask's `render_template` when running inside the app
+    context, but will fall back to a minimal static HTML if Flask is not available
+    (useful for tests or environments without Flask installed).
+    """
+    try:
+        from flask import render_template
+    except Exception:
+        render_template = None
 
     tmpdir = tempfile.mkdtemp()
     site_dir = os.path.join(tmpdir, 'site')
     os.makedirs(site_dir, exist_ok=True)
 
     # Use Flask's render_template to render the portfolio template for consistent output
-    try:
-        html = render_template('portfolio_template.html', data=data)
-    except Exception:
-        # Fallback to a minimal template if render fails
+    if render_template:
+        try:
+            html = render_template('portfolio_template.html', data=data)
+        except Exception:
+            html = f"<html><body><h1>{data.get('name','My Portfolio')}</h1></body></html>"
+    else:
         html = f"<html><body><h1>{data.get('name','My Portfolio')}</h1></body></html>"
 
     index_path = os.path.join(site_dir, 'index.html')
